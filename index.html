@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portofolio Muh. Aldy Jabir — Content Writer, Multimedia Creator & Web Developer. Narasi berkualitas tinggi berbasis riset ekonomi dan linguistik.">
+  <title>Muh. Aldy Jabir — Content Writer & Multimedia Specialist</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">AldyJabir<span style="color:var(--teal-300)">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" onclick="closeNav()">Tentang</a></li>
+        <li><a href="#portfolio" onclick="closeNav()">Portofolio</a></li>
+        <li><a href="#skills" onclick="closeNav()">Keahlian</a></li>
+        <li><a href="#contact" onclick="closeNav()">Kontak</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+  </nav>
+
+  <!-- Personal Hero Section -->
+  <section class="hero-personal" id="hero">
+    <div class="container">
+      <div class="hero-personal-grid">
+        <!-- Image Column -->
+        <div class="hero-image-col reveal">
+          <div class="hero-image-wrapper">
+            <div class="hero-image-accent"></div>
+            <img src="assets/profilaldy.webp" alt="Muh. Aldy Jabir" class="hero-image" id="profileImg">
+          </div>
+        </div>
+
+        <!-- Text Column -->
+        <div class="hero-text-col reveal">
+          <h1>Muh. Aldy Jabir</h1>
+          <h2 class="hero-tagline">Narasi, Visual, dan Teknologi Enthusiast.</h2>
+          <p class="hero-desc">
+            Berkecimpung di dunia Media dan Marketing. Saya memadukan presisi linguistik dari <strong>S1 Pendidikan
+              Bahasa Indonesia</strong> dan kedalaman analisis dari <strong>S1 Ilmu Ekonomi</strong> dan pengalaman di
+            Videography, Graphic Designer dan IT Enthusiast untuk menghadirkan narasi berkualitas tinggi sebagai
+            <strong>Content Writer</strong>, <strong>Multimedia Creator</strong>, dan <strong>IT Developer</strong>.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="highlight-card">
+              <div class="icon">🎓</div>
+              <div class="card-text">
+                <h4>Bahasa Indonesia</h4>
+                <p>Presisi Linguistik</p>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="icon">📊</div>
+              <div class="card-text">
+                <h4>Ilmu Ekonomi</h4>
+                <p>Kedalaman Analisis</p>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="icon">🎬</div>
+              <div class="card-text">
+                <h4>Multimedia Creator</h4>
+                <p>Visual Storytelling</p>
+              </div>
+            </div>
+            <div class="highlight-card">
+              <div class="icon">💻</div>
+              <div class="card-text">
+                <h4>IT Developer</h4>
+                <p>Platform Digital</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
+              Lihat Portofolio
+            </a>
+            <a href="#contact" class="btn btn-outline-dark">Hubungi Saya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section — Book Slider -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Portofolio</span>
+        <h2 class="section-title">Karya &amp; Proyek</h2>
+        <p class="section-desc">Koleksi hasil kerja terbaik di bidang penulisan, desain, multimedia, dan pengembangan
+          web.</p>
+      </div>
+
+      <div class="flip-book-container reveal">
+        <div class="swipe-hint" id="swipeHint">
+          <div class="swipe-hand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+              </path>
+            </svg>
+          </div>
+          <span>Tap atau Drag ujung kertas<br>ke kiri untuk membalik</span>
+        </div>
+
+        <div id="portfolioBook">
+          <!-- Page 0 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/0.webp" alt="Portfolio Page 0">
+            </div>
+          </div>
+          <!-- Page 1 (Cover) -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/1.webp" alt="Portfolio Cover">
+            </div>
+          </div>
+          <!-- Page 2 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/2.webp" alt="Portfolio Page 2">
+            </div>
+          </div>
+          <!-- Page 3 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/3.webp" alt="Portfolio Page 3">
+            </div>
+          </div>
+          <!-- Page 4 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/4.webp" alt="Portfolio Page 4">
+            </div>
+          </div>
+          <!-- Page 5 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/5.webp" alt="Portfolio Page 5">
+            </div>
+          </div>
+          <!-- Page 6 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/6.webp" alt="Portfolio Page 6">
+            </div>
+          </div>
+          <!-- Page 7 -->
+          <div class="page">
+            <div class="page-content">
+              <img src="assets/7.webp" alt="Portfolio Page 7">
+            </div>
+          </div>
+          <!-- Page 8 (Back Cover) -->
+          <div class="page">
+            <div class="page-content back-cover-content">
+              <div class="back-cover-inner">
+                <h3>Muh. Aldy Jabir</h3>
+                <p>Portofolio Profesional</p>
+                <div class="logo-accent">AJ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-book-controls">
+          <button class="book-btn" id="btn-prev" aria-label="Halaman sebelumnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span class="page-counter">Hal <span id="page-current">1</span> / <span id="page-total">9</span></span>
+          <button class="book-btn" id="btn-next" aria-label="Halaman berikutnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Keahlian</span>
+        <h2 class="section-title">Matriks Keahlian</h2>
+        <p class="section-desc">Kompetensi yang saling melengkapi untuk menghasilkan konten digital yang komprehensif.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category reveal">
+          <div class="icon">✍️</div>
+          <h3>Writing</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="check">✓</span> Copywriting</div>
+            <div class="skill-item"><span class="check">✓</span> SEO Writing</div>
+            <div class="skill-item"><span class="check">✓</span> Jurnalistik</div>
+            <div class="skill-item"><span class="check">✓</span> Scriptwriting</div>
+            <div class="skill-item"><span class="check">✓</span> Riset Pasar & Analisis</div>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="icon">🎨</div>
+          <h3>Design & Video</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="check">✓</span> Adobe Photoshop</div>
+            <div class="skill-item"><span class="check">✓</span> Adobe Illustrator</div>
+            <div class="skill-item"><span class="check">✓</span> CorelDRAW</div>
+            <div class="skill-item"><span class="check">✓</span> CapCut Video Editor</div>
+            <div class="skill-item"><span class="check">✓</span> Figma</div>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="icon">⚡</div>
+          <h3>Tech Stack</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="check">✓</span> MongoDB & Express.js</div>
+            <div class="skill-item"><span class="check">✓</span> React.js & Node.js</div>
+            <div class="skill-item"><span class="check">✓</span> Flutter (Mobile)</div>
+            <div class="skill-item"><span class="check">✓</span> HTML, CSS, JavaScript</div>
+            <div class="skill-item"><span class="check">✓</span> Git & Version Control</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Kontak</span>
+        <h2 class="section-title">Mari Terhubung</h2>
+        <p class="section-desc">Tertarik untuk berkolaborasi? Jangan ragu untuk menghubungi saya.</p>
+      </div>
+      <div class="contact-center reveal">
+        <p class="contact-desc">Saya terbuka untuk peluang kerja, proyek freelance, dan kolaborasi kreatif. Hubungi saya
+          melalui channel berikut.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/6281999378385" target="_blank" class="contact-link">
+            <div class="link-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </div>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://instagram.com/AldyJabir" target="_blank" class="contact-link">
+            <div class="link-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </div>
+            <span>Instagram</span>
+          </a>
+          <a href="https://id.linkedin.com/in/aldyjabir" target="_blank" class="contact-link">
+            <div class="link-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </div>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:aldyjabir@gmail.com" class="contact-link">
+            <div class="link-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Muh. Aldy Jabir. Dibangun dengan ❤️ dan kode.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
