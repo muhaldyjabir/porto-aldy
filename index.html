@@ -21,6 +21,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" onclick="closeNav()">Tentang</a></li>
         <li><a href="#portfolio" onclick="closeNav()">Portofolio</a></li>
+        <li><a href="#showreel" onclick="closeNav()">Showreel</a></li>
         <li><a href="#skills" onclick="closeNav()">Keahlian</a></li>
         <li><a href="#contact" onclick="closeNav()">Kontak</a></li>
       </ul>
@@ -46,7 +47,7 @@
         <!-- Text Column -->
         <div class="hero-text-col reveal">
           <h1>Muh. Aldy Jabir</h1>
-          <h2 class="hero-tagline">Narasi, Visual, dan Teknologi Enthusiast.</h2>
+          <h2 class="hero-tagline">Narasi, Visual, & IT Enthusiast.</h2>
           <p class="hero-desc">
             Berkecimpung di dunia Media dan Marketing. Saya memadukan presisi linguistik dari <strong>S1 Pendidikan
               Bahasa Indonesia</strong> dan kedalaman analisis dari <strong>S1 Ilmu Ekonomi</strong> dan pengalaman di
@@ -202,6 +203,54 @@
             </svg>
           </button>
         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Showreel Section -->
+  <section class="section showreel bg-dark-teal" id="showreel">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label" style="color: var(--teal-300);">Showreel</span>
+        <h2 class="section-title" style="color: #ffffff;">Visual & Gerak</h2>
+        <p class="section-desc" style="color: rgba(255,255,255,0.8);">Kurasi Koleksi Karya</p>
+      </div>
+
+      <div class="showreel-carousel reveal">
+        <button class="showreel-nav-btn prev-btn" id="sr-prev" aria-label="Video Sebelumnya">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="showreel-viewport" id="sr-viewport">
+          <!-- Left side thumbnails -->
+          <div class="sr-side left-side" id="sr-left">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Center Main Video -->
+          <div class="sr-center">
+            <div class="iframe-wrapper">
+              <iframe id="mainShowreelVideo" src="" title="Video Utama" frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <!-- Right side thumbnails -->
+          <div class="sr-side right-side" id="sr-right">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <button class="showreel-nav-btn next-btn" id="sr-next" aria-label="Video Berikutnya">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
       </div>
 
     </div>

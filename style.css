@@ -625,6 +625,219 @@ ul { list-style: none; }
   outline: none !important;
 }
 
+/* --- Showreel Section --- */
+.showreel {
+  background: var(--teal-900);
+}
+
+.showreel .section-title {
+  color: var(--white);
+}
+
+.showreel-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.showreel-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1100px;
+  gap: 24px;
+}
+
+.sr-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 0 0 160px; /* fixed width for thumbnails column */
+}
+
+/* Center main video */
+.sr-center {
+  flex: 1 1 auto;
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.iframe-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(63, 191, 191, 0.3);
+  border: 1px solid var(--teal-500);
+  background: #000;
+  margin-bottom: 16px;
+}
+
+.iframe-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+.sr-center-title {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  text-align: center;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Thumbnail item */
+.sr-item {
+  width: 100%;
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.sr-item:hover {
+  opacity: 0.8;
+  transform: scale(1);
+}
+
+.sr-thumb-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sr-thumb-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.sr-item:hover .sr-thumb-img img {
+  transform: scale(1.05);
+}
+
+.sr-play-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px; height: 32px;
+  background: rgba(0,0,0,0.6);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  backdrop-filter: blur(2px);
+  transition: var(--transition);
+}
+
+.sr-item:hover .sr-play-icon {
+  background: var(--teal-500);
+}
+
+.sr-thumb-title {
+  font-size: 0.8rem;
+  color: var(--teal-100);
+  font-family: var(--font-sans);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.showreel-nav-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.showreel-nav-btn:hover {
+  background: var(--teal-500);
+  border-color: var(--teal-400);
+  transform: scale(1.1);
+}
+
+/* --- Mobile Responsiveness for Showreel --- */
+@media (max-width: 992px) {
+  .showreel-carousel {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .showreel-viewport {
+    flex-direction: column;
+  }
+  
+  .sr-center {
+    order: 1; /* Video on top */
+    margin-bottom: 24px;
+  }
+  
+  /* Combine left and right sides visually into a single scrollable row */
+  .sr-side {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 10px;
+    width: 100vw;
+    margin-left: -24px; /* offset container padding */
+    padding-left: 24px;
+    padding-right: 24px;
+    scrollbar-width: none; /* Firefox */
+  }
+  
+  .sr-side::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .sr-side.left-side {
+    order: 2;
+  }
+
+  .sr-side.right-side {
+    order: 3;
+    padding-top: 0;
+  }
+
+  .sr-item {
+    flex: 0 0 140px;
+  }
+  
+  /* Navigation buttons on mobile */
+  .showreel-nav-btn {
+    display: none; /* Can be hidden on mobile since they can swipe/scroll */
+  }
+}
+
 /* --- Skills Section --- */
 .skills { background: var(--slate-50); }
 

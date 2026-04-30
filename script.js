@@ -87,22 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Tap anywhere on right/left side to flip (especially useful for mobile)
-  flipBookContainer.addEventListener('click', (e) => {
-    hideHint();
-    // Ignore clicks on control buttons to avoid double triggering
-    if (e.target.closest('.flip-book-controls')) return;
-    
-    const rect = flipBookContainer.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    
-    // If clicked on the right half, flip next. If left half, flip prev.
-    if (clickX > rect.width / 2) {
-      pageFlip.flipNext();
-    } else {
-      pageFlip.flipPrev();
-    }
-  });
+
 
   // Button Listeners
   prevBtn.addEventListener('click', () => {
@@ -114,6 +99,87 @@ document.addEventListener('DOMContentLoaded', function() {
     hideHint();
     pageFlip.flipNext();
   });
+});
+
+// --- Showreel Center-Focused Carousel Logic ---
+document.addEventListener('DOMContentLoaded', () => {
+  const showreelVideos = [
+    { url: 'https://drive.google.com/file/d/16SOTjJKjMtXxKRVTQRnHIVng4OqTaTd3/preview', thumb: 'https://drive.google.com/thumbnail?id=16SOTjJKjMtXxKRVTQRnHIVng4OqTaTd3&sz=w800', title: 'Karya Video 1' },
+    { url: 'https://drive.google.com/file/d/1UJqdDGE4bxosvaCqQwf0c5y5d1m_b3XQ/preview', thumb: 'https://drive.google.com/thumbnail?id=1UJqdDGE4bxosvaCqQwf0c5y5d1m_b3XQ&sz=w800', title: 'Karya Video 2' },
+    { url: 'https://drive.google.com/file/d/1bZSNl9OAN5waV5qzJTrd2hP8bwYWo5rY/preview', thumb: 'https://drive.google.com/thumbnail?id=1bZSNl9OAN5waV5qzJTrd2hP8bwYWo5rY&sz=w800', title: 'Karya Video 3' },
+    { url: 'https://drive.google.com/file/d/1gKtnJSi0xpVMiehoozd5Anvvcua1wL8n/preview', thumb: 'https://drive.google.com/thumbnail?id=1gKtnJSi0xpVMiehoozd5Anvvcua1wL8n&sz=w800', title: 'Karya Video 4' },
+    { url: 'https://drive.google.com/file/d/1wlEWR5ezXWHdmDqP5xkRhp1FAKArJj4z/preview', thumb: 'https://drive.google.com/thumbnail?id=1wlEWR5ezXWHdmDqP5xkRhp1FAKArJj4z&sz=w800', title: 'Karya Video 5' },
+    { url: 'https://drive.google.com/file/d/1g_6uIvbjXNglAacZJoHVvbiwzTYcwCss/preview', thumb: 'https://drive.google.com/thumbnail?id=1g_6uIvbjXNglAacZJoHVvbiwzTYcwCss&sz=w800', title: 'Karya Video 6' },
+    { url: 'https://drive.google.com/file/d/1oU6RdUqmI6N8OHq68vFn3QK32U5Ai5uI/preview', thumb: 'https://drive.google.com/thumbnail?id=1oU6RdUqmI6N8OHq68vFn3QK32U5Ai5uI&sz=w800', title: 'Karya Video 7' },
+    { url: 'https://drive.google.com/file/d/1UXxnmfqm_v9Hju_HAEpk9OCHn3PAl3IZ/preview', thumb: 'https://drive.google.com/thumbnail?id=1UXxnmfqm_v9Hju_HAEpk9OCHn3PAl3IZ&sz=w800', title: 'Karya Video 8' }
+  ];
+
+  let activeIndex = 1; // Default active video index
+
+  const leftTrack = document.getElementById('sr-left');
+  const rightTrack = document.getElementById('sr-right');
+  const mainVideoIframe = document.getElementById('mainShowreelVideo');
+  const prevBtnSr = document.getElementById('sr-prev');
+  const nextBtnSr = document.getElementById('sr-next');
+
+  if (!leftTrack || !rightTrack || !mainVideoIframe) return;
+
+  let isInitialLoad = true;
+
+  function renderShowreel() {
+    leftTrack.innerHTML = '';
+    rightTrack.innerHTML = '';
+    
+    const activeVideo = showreelVideos[activeIndex];
+
+    if (isInitialLoad) {
+       mainVideoIframe.src = activeVideo.url.replace('autoplay=1', 'autoplay=0');
+       isInitialLoad = false;
+    }
+
+    // Distribute thumbnails to left and right tracks
+    showreelVideos.forEach((video, index) => {
+      if (index === activeIndex) return; // Skip center video
+      
+      const thumbHTML = `
+        <div class="sr-item" data-index="${index}">
+          <div class="sr-thumb-img">
+            <div class="sr-play-icon">▶</div>
+            <img src="${video.thumb}" alt="Video Thumbnail ${index}">
+          </div>
+        </div>
+      `;
+
+      if (index < activeIndex) {
+        leftTrack.insertAdjacentHTML('beforeend', thumbHTML);
+      } else {
+        rightTrack.insertAdjacentHTML('beforeend', thumbHTML);
+      }
+    });
+
+    // Attach click events to newly rendered thumbnails
+    document.querySelectorAll('.sr-item').forEach(item => {
+      item.addEventListener('click', () => {
+        activeIndex = parseInt(item.getAttribute('data-index'));
+        mainVideoIframe.src = showreelVideos[activeIndex].url; // Load with autoplay
+        renderShowreel();
+      });
+    });
+  }
+
+  prevBtnSr.addEventListener('click', () => {
+    activeIndex = (activeIndex > 0) ? activeIndex - 1 : showreelVideos.length - 1;
+    mainVideoIframe.src = showreelVideos[activeIndex].url;
+    renderShowreel();
+  });
+
+  nextBtnSr.addEventListener('click', () => {
+    activeIndex = (activeIndex < showreelVideos.length - 1) ? activeIndex + 1 : 0;
+    mainVideoIframe.src = showreelVideos[activeIndex].url;
+    renderShowreel();
+  });
+
+  renderShowreel();
 });
 
 // --- Scroll Reveal Animation ---
